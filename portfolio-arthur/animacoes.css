@@ -1,0 +1,41 @@
+.oculto { opacity: 0; }
+
+/* Gradiente do menu em movimento lento */
+.menu { background-size: 250% 100%; animation: fluir 12s ease-in-out infinite alternate; }
+@keyframes fluir { to { background-position: 100% 0; } }
+
+/* Transição suave entre páginas (navegadores compatíveis) */
+@view-transition { navigation: auto; }
+.menu { view-transition-name: menu; }
+.trocando-tema .menu { view-transition-name: none; }
+.trocando-tema::view-transition-old(root),
+.trocando-tema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.trocando-tema body, .trocando-tema body * { transition: none !important; }
+
+/* Página atual marcada no menu */
+.menu a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Barra de progresso da rolagem */
+@supports (animation-timeline: scroll()) {
+    .menu::after {
+        content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
+        background: #fff; transform-origin: left;
+        animation: progresso linear; animation-timeline: scroll(root);
+    }
+    @keyframes progresso { from { transform: scaleX(0); } }
+}
+
+/* Correções */
+.tecnologias li.js { color: #000; }
+main section p + p { margin-top: 18px; }
+
+@media (max-width: 768px) {
+    .menu { position: relative; }
+    .menu ul { flex-direction: row; justify-content: center; gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu, .menu::after { animation: none; }
+    .menu::after { display: none; }
+    @view-transition { navigation: none; }
+}
